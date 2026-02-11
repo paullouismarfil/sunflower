@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>yess lang, hindi pwede mag no</title>
+
+<style>
+    body {
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+        height: 100vh;
+        margin: 0;
+    }
+
+    h1 {
+        margin-top: 80px;
+        color: #b30059;
+        font-size: 40px;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 22px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        position: relative;
+    }
+
+    #yesBtn {
+        background-color: #28a745;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #dc3545;
+        color: white;
+        position: absolute;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>You will be my Valentine?</h1>
+
+<div class="container">
+    <button id="yesBtn" onclick="goToLink()">YES</button>
+    <button id="noBtn" onmouseover="moveNo()" onclick="noClicked()">NO</button>
+</div>
+
+<script>
+    let size = 22;
+
+    function moveNo() {
+        let btn = document.getElementById("noBtn");
+
+        let x = Math.random() * (window.innerWidth - 150);
+        let y = Math.random() * (window.innerHeight - 100);
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+    function noClicked() {
+        size += 20;
+
+        let yesBtn = document.getElementById("yesBtn");
+
+        yesBtn.style.fontSize = size + "px";
+        yesBtn.style.padding = (size / 2) + "px";
+
+        if (size > 300) {
+            yesBtn.style.width = "100%";
+            yesBtn.style.height = "100vh";
+            yesBtn.innerHTML = "YOU HAVE NO CHOICE 😆";
+        }
+    }
+
+    function goToLink() {
+        window.location.href = "body/valentine.html";
+    }
+</script>
+
+</body>
+</html>
